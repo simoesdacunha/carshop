@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carshop no celular</title><link rel="stylesheet" href="src/ui.css?v=85a7cc9e">
+<style>
+  body{display:flex;flex-direction:column;align-items:center;background:repeating-conic-gradient(from 4deg at 50% 56%,#f2543f 0 11deg,#f46750 11deg 22deg)}
+  nav{display:flex;gap:10px;padding:16px 10px 12px;flex:none}nav svg{flex:none}nav .bt[aria-pressed=true]{background:linear-gradient(var(--am) 0 84%,var(--am2) 0);color:var(--rx)}
+  #palco{flex:1;align-self:stretch;min-height:0;position:relative}
+  /* tamanhos de um iPhone comum (390 x 844) com o navegador aberto: sobra 390 x 664 em pé e 750 x 342 deitado */
+  #fone{position:absolute;left:50%;top:50%;padding:13px;border-radius:62px;background:var(--rx);box-shadow:0 0 0 3px #7a4576 inset,10px 14px 0 #3a1a3e40;transform-origin:0 0}
+  #tela{position:relative;width:390px;height:844px;border-radius:49px;overflow:hidden;background:#2a1230;color:var(--cr);display:grid;grid-template:47px 664px 133px/390px}
+  .cima{display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0 42px;font-weight:800;font-size:17px;grid-row:1}.furo{position:absolute;left:50%;top:11px;width:116px;height:32px;margin-left:-58px;border-radius:20px;background:#0f0612}
+  iframe{border:0;display:block;width:100%;height:100%;grid-row:2;background:var(--co)}
+  .baixo{grid-row:3;padding:14px 22px 0}.end{height:46px;border-radius:15px;background:#ffffff1f;display:grid;place-items:center;font-size:17px}.risco{position:absolute;left:50%;bottom:9px;width:138px;height:5px;margin-left:-69px;border-radius:3px;background:var(--cr)}
+  .deitado #tela{width:844px;height:390px;grid-template:48px 342px/47px 750px 47px}.deitado iframe{grid-column:2}.deitado .cima{display:none}.deitado .baixo{grid-row:1;grid-column:2;padding:7px 120px 0}.deitado .end{height:34px;border-radius:11px;font-size:15px}.deitado .furo{left:9px;top:50%;width:30px;height:112px;margin:-56px 0 0}.deitado .risco{display:none}
+  @media(max-width:480px){nav{gap:6px;padding:12px 6px 10px}nav .bt.p{font-size:min(17px,4.5vw);padding:10px 2.6vw 15px;gap:7px}}
+</style></head>
+<body>
+  <nav>
+    <button class="bt p rx" id="pe" aria-pressed="true"><svg viewBox="0 0 16 24" width="15"><rect x="1.5" y="1.5" width="13" height="21" rx="3" fill="none" stroke="currentColor" stroke-width="3"/></svg>Em pé</button>
+    <button class="bt p rx" id="deita" aria-pressed="false"><svg viewBox="0 0 24 16" width="23"><rect x="1.5" y="1.5" width="21" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="3"/></svg>Deitado</button>
+    <button class="bt p tl" id="volta">Tela inteira</button>
+  </nav>
+  <div id="palco"><div id="fone"><div id="tela"><div class="cima"><span id="hora"></span><svg viewBox="0 0 26 13" width="26" aria-hidden="true"><rect x="1" y="1" width="21" height="11" rx="3.5" fill="none" stroke="#fff0d8" stroke-width="1.6"/><rect x="3.4" y="3.4" width="14" height="6.2" rx="1.6" fill="#fff0d8"/><path d="M24 4.5v4" stroke="#fff0d8" stroke-width="1.8" stroke-linecap="round"/></svg></div><iframe title="O jogo na tela do celular" allow="autoplay"></iframe><div class="baixo"><div class="end">Carshop</div></div><i class="furo"></i><i class="risco"></i></div></div></div>
+<script type="module">
+  const $ = (s) => document.querySelector(s), fone = $('#fone'), palco = $('#palco'), jogo = $('iframe'), q = location.search;
+  jogo.src = './' + q; // os mesmos parâmetros da página de fora (segue, mute, teste)
+  // o celular inteiro sempre cabe na janela; por dentro o jogo continua com o tamanho de verdade
+  const cabe = () => { const w = fone.offsetWidth, h = fone.offsetHeight, k = Math.min(1, (palco.clientWidth - 24) / w, (palco.clientHeight - 26) / h); fone.style.transform = `scale(${k}) translate(-50%,-50%)`; };
+  const vira = (deitado) => { document.body.classList.toggle('deitado', deitado); $('#pe').setAttribute('aria-pressed', !deitado); $('#deita').setAttribute('aria-pressed', deitado); cabe(); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) palco.animate([{ transform: `rotate(${deitado ? -9 : 9}deg) scale(.94)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,1.5,.4,1)' }); };
+  $('#pe').onclick = () => vira(false); $('#deita').onclick = () => vira(true);
+  $('#volta').onclick = () => { const d = jogo.contentWindow, p = new URLSearchParams(q); d.dispatchEvent(new Event('pagehide')); if (d.document.querySelector('#inicio')) p.delete('segue'); else p.set('segue', '1'); location.href = './?' + p; };
+  const hora = () => { $('#hora').textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }; hora(); setInterval(hora, 10000); addEventListener('resize', cabe); cabe();
+</script></body></html>
