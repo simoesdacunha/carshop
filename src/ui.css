@@ -361,3 +361,222 @@ body:has(#olho[style*="block"]) .recado.calma{display:none}
 @media(max-width:560px){body:has(.recado) .rende{opacity:0!important}}
 /* celular deitado com o cartão da loja aberto: o aviso vai para o lado livre */
 @media(max-height:560px) and (min-width:561px){body:has(.ccard) .recado{left:calc((100vw - min(430px,52vw))/2);max-width:40vw}body:has(.ccard.esq) .recado{left:calc((100vw + min(430px,52vw))/2)}}
+/* as nuvens da passagem: por cima da loja e da cidade, por baixo do dinheiro */
+#nuvens{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:auto;touch-action:none}
+
+/* ================= telas novas: cada uma é um lugar da loja ================= */
+/* desenho nenhum estica: cabe inteiro no quadro dele */
+#ui canvas,#alto canvas,#cidade canvas{object-fit:contain}
+/* placas de canto redondo, em vez do papel torto */
+.pl,.bt,.din,.som,.pq,.it,.carta,.q button,#alto .lug button,.rua,.dizem>div,.lin,.pc,.pres,.gs2>div,.lote,.enc,.cup,.ecs button,.rende,#ui #meta,.x,.of>div,#lado .som::before,#cam button,#inicio .cx{clip-path:none}
+.pl,.din,.rua,.lin,.lote,.enc,.pres,.of>div,.gs2>div,.dizem>div,#ui #meta,.cup,.ecs button,#inicio .cx{border-radius:14px}
+.bt,.som,.x,.it,.pc,.carta,.q button,#alto .lug button,#cam button,#lado .som::before,.rende{border-radius:12px}
+.pq{border-radius:16px}
+.chave{clip-path:none;border-radius:24px}.chave i{border-radius:50%}
+#veu{background:rgba(43,16,53,.62)}
+.painel{padding:0;gap:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,36%) minmax(0,1fr);background:repeating-linear-gradient(135deg,#3a1a3e 0 16px,#40203f 16px 32px);color:var(--cr);clip-path:none;border-radius:24px;overflow:hidden;min-height:min(560px,88vh);box-shadow:0 0 0 4px var(--rx),0 18px 50px rgba(20,4,26,.55)}
+.painel .cena{position:relative;overflow:hidden;min-height:0;min-width:0;background:#2b1035}
+.painel .cena>canvas{position:absolute;inset:0;width:100%;height:100%}
+.painel .cab{position:absolute;left:50%;top:20px;transform:translateX(-50%);display:block;width:max-content;max-width:92%;margin:0;padding:0}
+/* o nome da tela é um letreiro com lâmpadas, igual ao da loja */
+.painel .cab .tit,.letr{display:block;font:400 30px/1.05 Shrikhand;color:var(--rx);background:var(--cr);padding:11px 20px 9px;border:6px solid #d9402c;border-radius:12px;outline:3px dotted #ffe08a;outline-offset:-4.5px;box-shadow:0 5px 0 rgba(43,16,53,.45);text-align:center;text-wrap:balance}
+.painel>.x{position:absolute;right:12px;top:12px;z-index:3;margin:0;background:var(--rx2);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.painel .corpo{display:flex;flex-direction:column;gap:14px;padding:18px 20px 20px;min-width:0;min-height:0;overflow:hidden}
+.painel .corpo>.lista,.painel .corpo>.of,.painel .corpo>.alb,.painel .corpo>.fama{max-height:none;flex:1 1 auto;min-height:0;overflow-y:auto;padding-bottom:6px;scrollbar-width:none}
+.painel .corpo>.bt{align-self:center}
+.painel .corpo>*:first-child:not(.lista):not(.of):not(.alb){margin-right:56px}
+.painel .corpo>.lista:first-child,.painel .corpo>.of:first-child{padding-top:52px}
+.painel.sem{display:flex;flex-direction:column}.painel.sem .cab{position:relative;left:0;top:0;transform:none;margin:14px 0 0 16px}
+/* cartão creme com pé mais escuro: parece peça de jogo, e o fundo escuro deixa ele na frente */
+.painel :is(.lin,.enc,.of>div,.alb>div,.alb>button,.gs2>div,.ajs>div,.dizem>div,.fich>div,.tot){background:var(--cr);color:var(--rx);border-radius:14px;box-shadow:0 4px 0 #dcb27a}
+.painel .lote{color:var(--rx);box-shadow:0 4px 0 var(--am2)}
+.painel .enc.da{background:var(--am);box-shadow:0 4px 0 var(--am2)}
+.painel .pres{background:linear-gradient(100deg,#e2452f,#b9322f);box-shadow:0 4px 0 #8a2230}
+.painel .pres .bt.co{background:linear-gradient(var(--am) 0 84%,var(--am2) 0);color:var(--rx)}
+.painel p{color:var(--cr)}
+.painel .max{font-size:18px;color:var(--tl);min-width:0}
+/* abas com desenho */
+.painel .abas2{gap:8px;font:800 16px/1.1 Baloo;flex:none}
+.painel .abas2 button{flex:1 1 0;min-width:0;opacity:1;border:0;border-radius:12px;background:#5a2b57;color:var(--cr);padding:9px 6px 7px;min-height:44px;box-shadow:0 4px 0 #2b1035;transition:transform .12s}
+.painel .abas2 button:active{transform:translateY(3px)}
+.painel .abas2 .on{background:var(--am);color:var(--rx);box-shadow:0 4px 0 var(--am2)}
+.painel .evo button{position:relative;display:grid;justify-items:center;gap:1px;padding:4px 2px 6px}.painel .evo canvas{width:44px;height:38px}
+.painel .evo .num{right:-3px;top:-7px;min-width:24px;height:24px;font-size:14px;font-style:normal}
+/* quem trabalha e cada estação: dois por linha, retrato grande, um botão só */
+.l-equipe,.l-gerentes,.l-estacoes{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px!important;align-content:start;grid-auto-rows:max-content;padding:2px 2px 8px!important}
+.lin.qd{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 0 10px;min-width:0;overflow:hidden;position:relative}
+.qd .ret{position:relative;height:104px;background:radial-gradient(circle at 50% 120%,#ffcf6b 0,#f0a23c 55%,#e0873a 100%);overflow:hidden}
+.l-gerentes .ret{background:radial-gradient(circle at 50% 120%,#e98fb0 0,#a9487f 55%,#7a3069 100%)}
+.l-estacoes .ret{background:radial-gradient(circle at 50% 110%,#7fd0bd 0,#2c9482 55%,#126e69 100%);display:grid;place-items:center}
+.qd .ret canvas{width:100%;height:104px;display:block}.l-estacoes .ret canvas{width:78%;height:88px}
+.qd .ret small{position:absolute;left:8px;top:8px;background:var(--rx);color:var(--cr);font:800 13px/1 Baloo;padding:6px 9px 4px;border-radius:9px}
+.qd .mei{padding:8px 10px 8px;gap:5px;flex:1}
+.lin.qd .tit{font-size:21px;line-height:1.05}
+.qd .ef1{font-size:15px;line-height:1.15;min-height:2.3em}
+.lin.qd .bt,.lin.qd .max{margin:0 10px;min-width:0;width:auto;padding:8px 6px 13px;font-size:19px;line-height:1.05;text-align:center;white-space:nowrap}
+.lin .bt small{display:block;font:800 13px/1 Baloo;margin-bottom:2px;opacity:.85}
+.lin.qd .max{padding:14px 6px}
+.qd.nao .ret{background:#7d5b78}.qd.nao .ret canvas{filter:brightness(0) opacity(.45)}
+.qd .lig{font-size:14px;justify-content:space-between;width:100%;gap:6px}.qd .lig .chave{width:54px;height:30px}.qd .lig .chave i{width:22px;height:22px;top:4px;left:4px}.qd .lig .chave.on i{left:28px}
+.qd.subiu{animation:pulaQ .5s}.qd.subiu .nvs .on:nth-last-child(1 of .on){animation:acende .7s}
+@keyframes pulaQ{0%{transform:scale(1)}30%{transform:scale(1.06) rotate(-1deg)}60%{transform:scale(.98)}100%{transform:none}}
+@keyframes acende{0%{background:#fff;transform:scale(2.2)}100%{transform:none}}
+.painel .nvs i{height:9px;border-radius:5px;transform:none;background:#e3c08f}.painel .nvs i.on{background:var(--co)}
+/* terreno */
+.lin.ter.prox{background:#ffe3a8}.lin.ter canvas{border-radius:10px;background:#cfe6b4}
+.lin>canvas{border-radius:10px;background:#f8d9a2}
+/* palco: nível novo e placa */
+.painel.palco .quem{display:grid;justify-items:center;gap:2px;text-align:center}
+.palco .quem b{font:400 30px/1 Shrikhand;color:var(--cr)}.palco .quem small{font:800 17px/1.1 Baloo;color:var(--am)}
+.palco .premio{align-self:center;background:var(--am);color:var(--rx);border-radius:12px;padding:8px 18px 6px;box-shadow:0 4px 0 var(--am2);font-size:18px;position:static!important}.palco .premio .s{font-size:27px;color:var(--rx)}
+.palco .alb.novos{display:flex!important;justify-content:center;flex:none!important;gap:8px;overflow:visible!important}
+.palco .novos>*{flex:1 1 0;max-width:66px;min-width:0;height:60px;padding:4px!important;display:grid;place-items:center;pointer-events:auto;transition:transform .15s}
+.palco .novos canvas{width:100%!important;height:46px!important}.palco .novos .on{outline:4px solid var(--am);transform:translateY(-4px)}
+.palco .novos .mais{background:#5a2b57;box-shadow:0 4px 0 #2b1035}.palco .novos .mais b{font-size:20px;color:var(--cr)}
+.painel.palco .corpo{justify-content:center;gap:20px}.painel.palco .corpo>*{margin-right:0!important}
+.palco .corpo>.bt.co{font-size:28px;padding:14px 46px 22px}
+.palco>.x{display:none}
+/* mais: placas coloridas como as do pé da tela */
+.painel .mais9 button{border-radius:16px;color:var(--cr);background:var(--c,#5a2b57);box-shadow:0 5px 0 rgba(20,4,26,.55);font:400 17px/1.05 Shrikhand}
+.painel .mais9 b{font-weight:400}.painel .mais9 small{color:inherit;opacity:.92}
+.mais9 [data-k=hoje]{--c:#e2452f}.mais9 [data-k=encomendas]{--c:#126e69}.mais9 [data-k=oficina]{--c:#7a3069}.mais9 [data-k=bairro]{--c:#2c6f9e}.mais9 [data-k=leilao]{--c:#8a5a1e}.mais9 [data-k=encontro]{--c:#b13f78}.mais9 [data-k=album]{--c:#c4570f}.mais9 [data-k=ajustes]{--c:#5a2b57}
+.painel .mais9 button:disabled{opacity:1;filter:saturate(.35) brightness(.8)}
+.ajs>div{padding:4px 14px}
+.painel.peq{width:min(720px,94vw)}
+@media(max-width:560px){
+ .painel,.painel.peq{grid-template:auto minmax(0,1fr)/minmax(0,1fr);padding:0;min-height:0;max-height:calc(100dvh - 66px - env(safe-area-inset-top));clip-path:none;border-radius:24px 24px 0 0;box-shadow:0 0 0 4px var(--rx)}
+ .painel::before{z-index:3;top:8px;background:rgba(255,240,216,.75);width:48px;height:5px}
+ .painel .cena{height:150px;touch-action:none;cursor:grab;border-bottom:5px solid var(--am)}
+ .painel .cab{left:12px;top:auto;bottom:12px;transform:none;max-width:calc(100% - 96px);margin:0;padding:0}
+ .painel .cab .tit{font-size:25px;padding:9px 15px 7px}
+ .painel .corpo{padding:14px 12px calc(16px + env(safe-area-inset-bottom));gap:12px}
+ .painel .corpo>*:first-child:not(.lista):not(.of):not(.alb){margin-right:0}
+ .painel .corpo>.lista:first-child,.painel .corpo>.of:first-child{padding-top:2px}
+ .painel.ficha .cena{height:230px}
+ .painel.palco{max-height:none;height:100dvh;top:0;border-radius:0;display:block}
+ .painel.palco::before{display:none}
+ .painel.palco .cena{position:absolute;inset:0;height:auto;border:0}
+ .painel.palco .cab{left:50%;top:calc(11% + env(safe-area-inset-top));bottom:auto;transform:translateX(-50%)}.painel.palco .cab .tit{font-size:34px}
+ .painel.palco .corpo{position:absolute;left:0;right:0;top:69.5%;bottom:0;padding:0 12px calc(18px + env(safe-area-inset-bottom));justify-content:space-between;gap:8px;overflow:visible}
+ .painel.palco .premio{position:absolute!important;top:0;left:50%;transform:translate(-50%,calc(-47.5dvh));white-space:nowrap}
+}
+@media(max-height:560px) and (min-width:561px){
+ .painel{min-height:0;height:calc(100dvh - 16px);max-height:none;grid-template-columns:minmax(0,32%) minmax(0,1fr)}
+ .painel .cab .tit{font-size:22px;padding:8px 12px 6px;border-width:5px}.painel .cab{top:14px}
+ .painel .corpo{padding:10px 14px 12px;gap:10px}
+ .l-equipe,.l-gerentes,.l-estacoes{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .painel .corpo>.lista:first-child,.painel .corpo>.of:first-child{padding-top:50px}
+ .palco .corpo>.bt.co{font-size:22px;padding:10px 30px 16px}.painel.palco .corpo{gap:12px}
+}
+@media(min-width:900px) and (min-height:561px){.l-equipe,.l-gerentes,.l-estacoes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* aviso com uma tela aberta: no canto do alto, sem tapar o cenário, o nome da tela nem o dinheiro */
+body:has(#painel) .recado{left:10px!important;top:calc(8px + env(safe-area-inset-top))!important;right:auto!important;margin:0!important;transform:none;max-width:calc(100vw - 162px)!important;white-space:normal;text-align:left;font-size:16px;line-height:1.1;border-radius:12px;padding:9px 14px 7px}
+body:has(#painel.palco) .recado{display:none}
+@media(max-width:560px){.painel.peq{width:100%}}
+/* fama: a rua do bairro é o próprio cenário */
+.painel.pfama .rua{border-radius:14px}.painel .fama>*{color:var(--cr)}.painel .dizem>div,.painel .chur{color:var(--rx);background:var(--cr);border-radius:14px}
+.painel .chur{padding:10px 12px 12px 6px;box-shadow:0 4px 0 #dcb27a}
+.painel.sem .cab .tit{width:max-content;max-width:calc(100vw - 100px)}
+@media(max-width:560px){.painel.sem::before{display:none}.painel.sem .corpo{padding-top:12px}}
+/* álbum: tipo de carro e prêmio da coleção */
+.painel .tipos{padding:6px 2px 6px}
+.painel .tipos button{border-radius:12px;background:#5a2b57;color:var(--cr);min-height:46px;padding:7px 14px 5px}
+.painel .tipos .on{background:var(--tl);box-shadow:0 0 0 3px var(--cr)}
+.painel .meta b{color:var(--am)}.painel .meta .mb{border-radius:10px;overflow:hidden;background:#5a2b57}.painel .meta .mb u{color:var(--cr)}.painel .meta .mb i{background:var(--tl)}
+.painel .meta .bt:disabled{filter:none;opacity:1;background:#5a2b57;color:#e9c9a6}
+.painel .alb{gap:12px!important;padding:2px 2px 8px}
+.painel .alb.est b{border-radius:8px}
+.painel .lote.lei1{background:#8a5a1e;color:var(--cr);box-shadow:0 4px 0 #5e3a10}
+/* hoje: as três missões cabem sem rolar */
+@media(max-width:560px){.painel .lote.alt{padding:4px 12px 4px 8px;grid-template-columns:92px minmax(0,1fr)}.painel .lote.alt canvas{width:92px;height:56px}.painel .pres{padding:8px 12px}.painel.mural .cena{height:122px}.painel.mural .corpo{gap:10px}.painel.mural .lista{gap:10px}}
+@media(max-width:560px){.painel .cab .tit.longo{font-size:19px;padding:9px 12px 7px}.painel .fora canvas{width:74px;height:74px}.painel .fora{gap:12px}.painel .gs2{gap:10px}.painel .gs2>div{width:auto}}
+.painel .tot{padding:10px 20px 8px;text-align:center;align-self:stretch}
+.painel .efs span{color:var(--cr)!important}.painel .efs .bom{color:#8fdcc6!important}.painel .efs .ruim{color:#ffab8f!important}
+/* cartão da loja na cidade: a mesma família das telas de dentro */
+.ccard{background:repeating-linear-gradient(135deg,#3a1a3e 0 16px,#40203f 16px 32px);color:var(--cr);border-radius:22px 22px 0 0;border-top:5px solid var(--am);gap:12px;box-shadow:0 -10px 30px rgba(20,4,26,.35)}
+.ccard .ccab .tit{color:var(--cr)}.ccard .ccab small{color:var(--am)}.ccard .ccab .rd{color:var(--am)}.ccard .ccab .rd small{color:var(--cr)}
+.ccard .ccab .x{background:#5a2b57;box-shadow:0 3px 0 #2b1035}
+.ccard .cups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ccard .cup{flex-direction:column;align-items:stretch;gap:0;padding:0 0 9px;min-height:0;overflow:hidden;background:var(--cr);box-shadow:0 4px 0 #dcb27a}
+.ccard .cup canvas{width:100%;height:84px;background:radial-gradient(circle at 50% 120%,#e98fb0 0,#a9487f 55%,#7a3069 100%)}
+.ccard .cup.pre canvas{background:radial-gradient(circle at 50% 110%,#d8f0c8 0,#8fcfa4 60%,#5fae93 100%)}
+.ccard .cup span{padding:8px 9px 7px;align-content:start}
+.ccard .cup .pr{margin:0 9px;text-align:center;border-radius:11px;padding:9px 6px 12px;font-size:19px}
+.ccard .soq,.ccard .vao{background:var(--cr);color:var(--rx);border-radius:14px}
+@media(min-width:561px) and (min-height:561px){.ccard{border-radius:22px;border-top:0;box-shadow:0 0 0 4px var(--rx),0 18px 50px rgba(20,4,26,.45)}}
+/* celular deitado: sobra pouca altura, o retrato vai para o lado */
+@media(max-height:560px) and (min-width:561px){.ccard{border-radius:0;border-top:0}.ccard .cups{grid-template-columns:1fr;gap:9px}.ccard .cup{flex-direction:row;align-items:center;gap:8px;padding:0 8px 0 0}.ccard .cup canvas{width:78px;height:66px}.ccard .cup .pr{margin:0;padding:10px 11px 13px}}
+.plq{border-radius:12px}.ccard .pips i{transform:none;border-radius:5px;background:#e3c08f}.ccard .pips i.on{background:var(--co);box-shadow:none}
+@media(max-width:560px){.painel:has(.fora) .cena{height:118px}.painel .fora canvas{width:64px;height:64px}.painel .fora .gs2>div{padding:6px 8px 8px}.painel .fora{min-height:0;overflow-y:auto;scrollbar-width:none;padding-bottom:6px}.painel .fora>*{flex:none}}
+@media(max-width:560px) and (max-height:660px){.painel:has(.fora) .cena{height:96px}.painel .fora canvas{width:54px;height:54px}.painel .fora{gap:9px}}
+/* celular deitado: tudo de uma tela cabe na altura, e nenhum botão fica menor que o dedo */
+@media(max-height:560px) and (min-width:561px){.painel .fora{gap:9px}.painel .fora .gs2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}.painel .fora .gs2>div{width:auto;padding:6px 4px 8px;font-size:14px}.painel .fora .tot{display:grid;gap:2px;padding:8px 14px 6px}.painel .fora .tot .s{font-size:32px;white-space:nowrap}
+.painel .ajs{overflow-y:auto;min-height:0;scrollbar-width:none;padding-bottom:6px}.painel .bt{min-height:42px}.painel>.x{width:42px;height:42px}}
+.of .pde .s{white-space:nowrap}
+.painel .nome.bom{color:#8fdcc6}.painel .nome.ruim{color:#ffab8f}.painel .efs .bom svg{fill:#8fdcc6}.painel .efs .ruim svg{fill:#ffab8f}
+/* cartão do carro, Montar e personalizar: a mesma família das outras telas */
+#carro,#montar,#dica{background:repeating-linear-gradient(135deg,#3a1a3e 0 16px,#40203f 16px 32px);color:var(--cr);box-shadow:0 0 0 3px var(--am),0 14px 34px rgba(20,4,26,.4)}
+#carro{border-radius:20px}
+#carro .tit{color:var(--cr)}#carro .qual small{color:#e9c9a6}#carro .ped{color:var(--am)}
+#carro .x,#montar .x,#dica .x{background:#5a2b57;box-shadow:0 3px 0 #2b1035}
+#carro .mais{color:#8fdcc6}#carro .med i{background:#5a2b57;border-radius:6px;overflow:hidden}
+#carro .est1{background:var(--cr);color:var(--rx);border-radius:12px}#carro .est1.ok{background:var(--tl);color:var(--cr)}
+#carro .i2{background:var(--cr);color:var(--rx);border-radius:12px;box-shadow:0 4px 0 #dcb27a}#carro .i2:active{transform:translateY(3px)}
+#carro .seg i,.esL>b:first-child,.emalta,.alb.est b{border-radius:8px;clip-path:none!important}
+#montar{clip-path:none;border-radius:0 22px 22px 0;box-shadow:0 0 0 3px var(--am),0 14px 34px rgba(20,4,26,.4)}
+#montar .mt{color:var(--rx);background:var(--cr);border:5px solid #d9402c;border-radius:12px;outline:3px dotted #ffe08a;outline-offset:-4px;padding:8px 14px 6px;margin-right:auto;line-height:1.05}
+#montar .mt br{display:none}
+#montar .abas button{opacity:1;color:#e9c9a6;border:0;border-radius:11px;background:#5a2b57;padding:4px 13px 2px!important;box-shadow:0 3px 0 #2b1035}
+#montar .abas button.on{background:var(--am);color:var(--rx);box-shadow:0 3px 0 var(--am2)}
+#montar .abas{gap:8px;padding:2px 2px 6px}
+#montar .it{background:var(--cr);color:var(--rx);box-shadow:0 4px 0 #dcb27a}#montar .it.on{background:var(--am)}
+#montar p{color:var(--cr)}
+@media(max-width:560px){#montar{border-radius:22px 22px 0 0;box-shadow:none;border-top:5px solid var(--am);padding:12px 12px 0}#montar .mt{font-size:21px}#carro{box-shadow:0 0 0 3px var(--am),0 10px 26px rgba(20,4,26,.4)}}
+#folha{clip-path:none;background:repeating-linear-gradient(135deg,#3a1a3e 0 16px,#40203f 16px 32px);border-top:5px solid var(--am);border-radius:22px 22px 0 0}
+.abas3 button{opacity:1;color:#e9c9a6;border-radius:11px;background:#5a2b57;box-shadow:0 3px 0 #2b1035}.abas3{gap:8px;padding-bottom:4px}
+.abas3 .on{clip-path:none;color:var(--rx);background:var(--am);box-shadow:0 3px 0 var(--am2)}
+@media(max-height:560px) and (min-width:561px){#folha{border-radius:0;border-top:0;border-left:5px solid var(--am)}#montar{border-radius:0}}
+.troca{clip-path:none!important;border-radius:12px}.lpr em{border-radius:9px;clip-path:none}
+/* peça trancada: o "Nível 18" tem que dar para ler; botão escuro ganha um tom acima do fundo escuro */
+.pc.no b,.it.no b,#montar .it.no b{color:#8f2417}
+#painel .bt.rx,#carro .bt.rx,#dica .bt.rx{background:linear-gradient(#6b3568 0 84%,#4a2149 0)}
+#inicio .ac>div:first-child{clip-path:none;border-radius:12px;padding:8px 18px 5px}
+/* investigar: mesma família das outras telas */
+#olhar,.achado{background:repeating-linear-gradient(135deg,#3a1a3e 0 16px,#40203f 16px 32px);color:var(--cr);border-radius:20px;box-shadow:0 0 0 3px var(--am),0 10px 26px rgba(20,4,26,.4)}
+#olhar .tit{color:var(--cr)}#olhar .vl b{color:var(--am)}#olhar .qm,#olhar .vl,#olhar .ajuda{color:#f1dcc2}
+#olhar .lug button{background:var(--cr);color:var(--rx);box-shadow:0 4px 0 #dcb27a}#olhar .lug .on{background:var(--am);box-shadow:0 4px 0 var(--am2)}
+#olhar .lug .bom{background:#cfe3cf;box-shadow:0 4px 0 #8fb99a}#olhar .lug .ouro{background:#ffd76a;box-shadow:0 4px 0 var(--am2)}#olhar .lug .ruim{background:var(--co);color:var(--cr);box-shadow:0 4px 0 #a5301f}
+#olhar .bt.rx,.achado .bt.rx{background:linear-gradient(#6b3568 0 84%,#4a2149 0)}
+.achado .tit{color:#ff9d86}.achado.ouro .tit{color:var(--am)}.achado.bom .tit{color:#8fdcc6}.achado .ef{background:var(--cr);color:var(--rx);border-radius:10px}
+/* balão de fala redondo, com bico */
+.fala.fl,.fala.fl[data-q=d]{clip-path:none;border-radius:14px;padding:9px 13px 7px}
+.fala.fl::after{content:"";position:absolute;top:14px;right:-9px;border:8px solid transparent;border-left-color:var(--cr);border-right:0}
+.fala.fl[data-q=d]::after{right:auto;left:-9px;border:8px solid transparent;border-right-color:var(--cr);border-left:0}
+@media(max-height:560px) and (min-width:561px){.fala.fl::after,.fala.fl[data-q=d]::after{top:auto;bottom:-9px;left:auto;right:46px;border:8px solid transparent;border-top-color:var(--cr);border-bottom:0}.fala.fl[data-q=d]::after{right:auto;left:46px}}
+/* número ímpar de cartões: o último ocupa a linha toda, sem buraco do lado */
+@media(max-width:560px){.painel .fora .gs2>div:only-child{grid-column:1/-1}.painel .fora .gs2:has(>div:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
+/* botão largo não balança (a ponta invadia o vizinho): dá um pulso */
+@keyframes pulso{0%,55%,100%{transform:none;filter:none}68%,88%{transform:scale(1.025,1.05);filter:brightness(1.14)}78%{transform:none;filter:none}}
+.mor .guia{animation-name:pulso}
+/* a próxima loja: o que falta para abrir. Igual dentro da loja e no cartão da cidade */
+.prx{display:grid;gap:8px;width:100%}
+.prx button{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;width:100%;min-height:58px;padding:7px 14px 7px 8px;text-align:left;background:var(--cr);color:var(--rx);border:0;border-radius:14px;box-shadow:0 4px 0 #dcb27a;font:800 17px/1.1 Baloo;cursor:pointer}
+.prx button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #dcb27a}
+.prx button:disabled{opacity:1;filter:none;cursor:default}
+.prx canvas,.prx .nvx{width:52px;height:44px;justify-self:center}
+.prx canvas[data-pl]{width:44px}
+.prx .nvx{display:grid;place-items:center;width:44px;border-radius:50%;background:var(--rx);color:var(--cr);font:400 19px/1 Shrikhand}
+.prx span{display:grid;gap:7px;min-width:0}.prx span b{font:inherit}
+.prx i{display:block;height:9px;border-radius:9px;background:#e3c08f;overflow:hidden}
+.prx u{display:block;height:100%;border-radius:9px;background:var(--co);transition:width .4s}
+.prx em{font:400 20px/1 Shrikhand;color:#8f2417;min-width:42px;text-align:right}
+.prx .ok{box-shadow:0 4px 0 #0e6a60;background:#17807b;color:var(--cr)}
+.prx .ok i{display:none}.prx .ok em{color:var(--cr)}.prx svg{width:28px;height:28px;display:block;margin-left:auto}
+.painel .soq{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;width:100%;box-sizing:border-box;background:var(--cr);color:var(--rx);border-radius:14px;padding:8px 12px;font:800 16px/1.1 Baloo}
+.painel .prc{margin:0;color:var(--cr);font:800 17px/1.1 Baloo;text-align:center}.painel .prc b{font:400 22px/1 Shrikhand;color:var(--am);margin-left:4px}
+.ccard .prx button{min-height:48px;padding:4px 12px 4px 6px;font-size:16px}.ccard .prx{gap:7px}
+.ccard .prx canvas,.ccard .prx .nvx{height:38px}.ccard .prx canvas[data-pl],.ccard .prx .nvx{width:38px}
+@media(max-height:560px) and (min-width:561px){.ccard .prx{gap:5px}.ccard .prx button{min-height:31px;padding:0 10px 0 6px;box-shadow:0 3px 0 #dcb27a}.ccard .prx .ok{box-shadow:0 3px 0 #0e6a60}.ccard .soq canvas{height:30px}.ccard .prx i{display:none}.ccard .prx canvas,.ccard .prx .nvx{height:26px}.ccard .prx canvas[data-pl],.ccard .prx .nvx{width:26px;font-size:14px}.ccard .soq{padding:4px 10px}.painel .prx{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.painel .prx button{min-height:50px}}
+.painel .irp{width:100%;box-sizing:border-box}
+/* celular baixo (até 665 de altura): o cenário cede lugar para o último botão não encostar na borda */
+@media(max-height:665px) and (max-width:560px){.painel .cena{height:122px}.painel.palco .cena{height:auto}.painel.palco .corpo{top:67.5%;gap:5px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.palco .corpo>.bt.co{font-size:25px;padding:11px 44px 18px}.painel.palco .premio{transform:translate(-50%,calc(-45.5dvh))}}
