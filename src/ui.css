@@ -580,3 +580,55 @@ body:has(#painel.palco) .recado{display:none}
 .painel .irp{width:100%;box-sizing:border-box}
 /* celular baixo (até 665 de altura): o cenário cede lugar para o último botão não encostar na borda */
 @media(max-height:665px) and (max-width:560px){.painel .cena{height:122px}.painel.palco .cena{height:auto}.painel.palco .corpo{top:67.5%;gap:5px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.palco .corpo>.bt.co{font-size:25px;padding:11px 44px 18px}.painel.palco .premio{transform:translate(-50%,calc(-45.5dvh))}}
+/* a conversa nova: carro no palco, três assuntos empilhados e o preço em cima */
+#veu.papo{background:rgba(36,14,46,.84)}
+#conversa.papo{padding:20px 24px 18px;gap:14px;justify-content:center;min-height:216px}
+#conversa.papo .pont{margin:0;position:absolute;top:26px;right:22px}
+#conversa.papo .pont i{width:13px;height:13px;background:rgba(255,240,216,.22)}#conversa.papo .pont i.on{background:var(--am)}
+#conversa.papo .cartas{align-items:stretch;align-self:center;flex-wrap:nowrap;max-width:1180px;min-height:78px}
+#conversa.papo .carta.pp{flex:1 1 0;min-width:230px;max-width:370px;display:flex;align-items:center;gap:12px;border-left:0;padding:9px 14px 9px 10px;font:700 18px/1.12 Baloo;text-align:left;white-space:normal}
+#conversa.papo .carta.pp>span{flex:1}
+#conversa.papo .carta.pp small{display:block;font:400 21px/1 Shrikhand;color:var(--rx);margin:0 0 5px}
+#conversa.papo .carta.pp em{font-style:normal}
+#conversa.papo .carta.pp .ic{width:44px;height:44px;flex:none;border-radius:11px}
+#conversa.papo .carta.pp .ic.ft{width:62px;height:44px;border-radius:0}
+#conversa.papo .carta.pp .sb{width:20px;height:20px;flex:none}
+#conversa.papo .carta.melhor,#conversa.papo .carta.mais{background:#ffe3a3}
+#conversa.papo .carta.resp{justify-content:center;text-align:center;font-size:20px}
+#conversa.papo .carta.pp:disabled{opacity:.3;transform:none}#conversa.papo .carta.pp.foi:disabled{opacity:1;background:var(--am)}#conversa.papo .carta.pp.sem:disabled{opacity:.45}
+#conversa.papo .fimp{font:700 21px/1 Baloo;align-self:center}
+#conversa.papo .bt.nao{background:linear-gradient(#8a4a83 84%,#5a2b57 0)}
+.oferta.ped{padding:10px 24px 9px;min-width:236px}
+.oferta.ped .pedq{line-height:1.1;font-size:17px}.oferta.ped .pedq span{display:block;opacity:.8}.oferta.ped .pedq b{display:inline-flex;align-items:center;gap:7px;font:800 20px/1.1 Baloo;color:var(--rx);white-space:nowrap}.oferta.ped .pedq svg{width:21px;height:21px;flex:none}
+.oferta.ped .v{font-size:44px;margin:5px 0 3px}.oferta.ped small{font-size:15px;line-height:1.15;display:block}
+.fala{text-wrap:balance}
+#conversa.papo.rec .carta.pp{padding-left:16px}
+.oferta.bronca span{display:block;font-size:17px;margin-bottom:4px}.oferta.bronca .s{display:block;font:400 27px/1.1 Shrikhand;color:var(--co2)}
+@media(max-width:560px){
+#conversa.papo{min-height:276px;padding:18px 12px calc(12px + env(safe-area-inset-bottom));gap:9px;justify-content:flex-end}
+#conversa.papo .pont{position:static;gap:6px}#conversa.papo .pont i{width:10px;height:10px}
+#conversa.papo .cartas{flex-direction:column;flex-wrap:nowrap;gap:7px;align-self:stretch;flex:1;justify-content:center;min-height:0}
+#conversa.papo .carta.pp{flex:none;min-width:0;max-width:none;width:100%;min-height:52px;padding:6px 12px 6px 7px;gap:10px;font-size:15.5px}
+#conversa.papo .carta.pp small{font-size:17px;margin-bottom:2px}
+#conversa.papo .carta.pp .ic{width:40px;height:40px}
+#conversa.papo .carta.resp{font-size:18px}
+#conversa.papo .fimp{text-align:center}
+#conversa.papo .fim{align-self:stretch;gap:9px}#conversa.papo .fim .bt{flex:1;padding:9px 10px 14px;font-size:21px}#conversa.papo .fim .vd{flex:1.35}
+.oferta.ped{padding:7px 20px 7px}.oferta.ped .pedq{font-size:15px}.oferta.ped .pedq b{font-size:18px}.oferta.ped .v{font-size:36px;margin:3px 0 1px}.oferta.ped small{font-size:14px!important}
+.fala{max-width:66vw!important;padding:11px 16px 8px;font-size:18px;line-height:1.15}
+}
+@media(max-height:560px) and (min-width:561px){
+#conversa.papo{min-height:128px;padding:12px 14px 10px;gap:8px}#conversa.papo .pont{top:auto;bottom:24px;right:18px}
+#conversa.papo .cartas{min-height:52px;gap:8px}#conversa.papo .carta.pp{min-width:0;max-width:300px;padding:5px 9px 5px 6px;gap:8px;font-size:14px}#conversa.papo .carta.pp small{font-size:16px;margin-bottom:2px}#conversa.papo .carta.pp .ic{width:36px;height:36px}#conversa.papo .fim .bt{padding:7px 16px 11px;font-size:18px}
+.oferta.ped{padding:5px 16px 5px;min-width:200px}.oferta.ped .pedq span{display:inline;margin-right:6px}.oferta.ped .v{font-size:28px;margin:2px 0 0}.oferta.ped .pedq b{font-size:16px}
+}
+/* a história da pessoa no recibo e no álbum */
+.cors{display:inline-flex;gap:3px}.cor{width:20px;height:19px}.cor.novo{animation:corN .7s .7s backwards}@keyframes corN{0%{transform:scale(0)}55%{transform:scale(1.7) rotate(-12deg)}}
+.his{display:flex;align-items:center;gap:10px;margin:12px auto 0;text-align:left;background:#ffe9c7;border-radius:12px;padding:8px 12px 6px 8px}.his canvas{width:58px;height:62px;flex:none}.his b{display:block;font:700 17px/1.15 Baloo;margin-top:3px}.his small{display:block;color:var(--tl2);font:800 14px/1.2 Baloo;margin-top:2px}
+.conta-g{display:flex;align-items:center;gap:7px;justify-content:center;font-size:18px;margin:2px 0 10px}
+.alb.gen canvas{width:92px;height:92px;margin:0 auto}.alb.gen .cors{display:flex;justify-content:center;margin:4px 0 6px}.alb.gen .ams{display:flex;justify-content:center;gap:5px}.alb.gen .ams .ic,.alb.gen .nsei{width:28px;height:28px;border-radius:7px;flex:none}.alb.gen .nsei{background:rgba(58,26,62,.13);display:inline-grid;place-items:center;font:800 16px/1 Baloo;color:rgba(58,26,62,.5)}.alb.gen .nao canvas{filter:brightness(0) opacity(.25)}
+.oferta.ped .v.cai{color:var(--tl);animation:cvP .9s}@keyframes cvP{0%,70%{color:var(--co2)}15%{transform:translateX(-9px)}35%{transform:translateX(9px)}50%{transform:none}}
+.recibo.com{width:min(360px,88vw);padding:16px 22px;top:auto;bottom:6vh}.recibo.com .nota{margin-left:auto;margin-right:auto}
+@media(max-width:560px){.recibo.com{top:auto;bottom:calc(16px + env(safe-area-inset-bottom))}}
+@media(max-height:560px) and (min-width:561px){.recibo.com{width:560px;top:auto;bottom:8px;padding:8px 18px 10px;display:grid;grid-template-columns:200px 1fr;gap:0 16px;align-items:center}.recibo.com>*{grid-column:1}.recibo.com .his{grid-column:2;grid-row:1/4;margin:0;align-self:stretch}.recibo.com .bt{grid-column:2;grid-row:4;margin:6px auto 0!important}.recibo.com .nota{grid-row:4;font-size:14px;margin:0}}
+.of .busca{display:flex;align-items:center;gap:6px;font:800 15px/1.1 Baloo;color:var(--co2)}.of .busca canvas{width:34px;height:34px;flex:none}
