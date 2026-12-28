@@ -678,7 +678,7 @@ body:has(#painel.palco) .recado{display:none}
 
 /* que carro é? e pátio cheio */
 .nvs i.nao{background:#8d6c8c}.nvs i.vez{background:var(--am)}
-.adv .bt.rx{min-height:54px}.folha.sur .adv .bt.rx.sim{background:linear-gradient(var(--am) 0 84%,var(--am2) 0);color:var(--rx);opacity:1;filter:none}.adv .bt.ouve{font-size:18px;padding:7px 10px 12px;width:auto;justify-self:center;min-height:44px}.adv .bt.rx.foi{opacity:.75;outline:3px solid rgba(255,240,216,.55);outline-offset:-3px}
+.adv .bt.rx{min-height:54px}.folha.sur .adv .bt.rx.sim{background:linear-gradient(var(--am) 0 84%,var(--am2) 0);color:var(--rx);opacity:1;filter:none}.adv .bt.rx.foi{opacity:.75;outline:3px solid rgba(255,240,216,.55);outline-offset:-3px}
 .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tres>div{display:grid;justify-items:center;gap:2px;padding:6px 4px 8px;border-radius:14px;background:rgba(255,240,216,.12);text-align:center}.tres>div.ok{background:rgba(249,184,38,.28)}.tres canvas{width:100px;max-width:100%;height:62px}.tres b{font:800 14px/1.05 Baloo;color:var(--cr)}
 #topo .es b.vq{color:var(--am)}
 
