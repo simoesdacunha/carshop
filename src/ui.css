@@ -84,7 +84,7 @@ canvas{display:block}#jogo{position:fixed;inset:0;width:100%;height:100%;touch-a
 /* retratos da equipe */
 
 @media(max-width:900px),(max-height:560px){.lin .tit{font-size:21px}.lin .tit small{font-size:15px}.ef1{font-size:15.5px}.ef2{font-size:14px}.agora{font-size:13px}}
-@media(max-width:560px){.lin{grid-template-columns:64px minmax(0,1fr);gap:4px 10px;padding:9px 10px 9px 6px}.lin>canvas{width:64px;height:66px}.lin .bt,.lin .max{grid-column:1/-1;min-width:0}.lin .bt br{display:none}.lin .bt{font-size:19px;word-spacing:3px}.lin.ter{grid-template-columns:96px minmax(0,1fr)}.planta{width:96px;height:84px}}
+@media(max-width:560px){.lin{grid-template-columns:64px minmax(0,1fr);gap:4px 10px;padding:9px 10px 9px 6px}.lin>canvas{width:64px;height:66px}.lin .bt,.lin .max{grid-column:1/-1;min-width:0}.lin .bt br{display:none}.lin .bt{font-size:19px;word-spacing:3px}.lin .bt small{word-spacing:0}.lin.ter{grid-template-columns:96px minmax(0,1fr)}.planta{width:96px;height:84px}}
 @media(max-height:560px) and (min-width:561px){.lista{max-height:50vh}.lin{padding:3px 12px 3px 6px}.lin>canvas{width:62px;height:62px}.lin{grid-template-columns:62px minmax(0,1fr) auto}}
 
 /* personalizar o carro */
@@ -687,3 +687,12 @@ body:has(#painel.palco) .recado{display:none}
 
 .fimN{display:flex;align-items:center;justify-content:center;gap:12px;align-self:center;max-width:460px}.fimN .bt.co{flex:none}.fimN:has(.vem1) .bt.co{padding-left:26px!important;padding-right:26px!important}
 .vem1{display:flex;align-items:center;gap:9px;min-width:0;text-align:left}.vem1 canvas{width:56px;height:48px;flex:none;padding:3px;border-radius:12px;background:#fff0d8}.vem1 span{display:grid;line-height:1.05;color:var(--cr)}.vem1 small{font:800 13px/1.15 Baloo;color:var(--am)}.vem1 b{font:400 18px/1.05 Shrikhand}
+
+/* equipe por loja, e a chave À venda no cartão do carro */
+.painel .lista>.grp{grid-column:1/-1;font:800 16px/1.1 Baloo;color:var(--cr);padding:4px 4px 0;opacity:.92}
+#carro .avd{justify-content:space-between;width:100%;background:#fff8ea;border-radius:12px;padding:5px 8px 5px 14px;font:800 17px/1.1 Baloo;color:var(--rx)}#carro .avd .chave{width:58px;height:32px}#carro .avd .chave i{width:24px;height:24px;top:4px;left:4px}#carro .avd .chave.on i{left:30px}
+/* botão de festa: a barrinha esvazia e a tela se fecha sozinha */
+.bt.some{position:relative;overflow:hidden}.bt.some::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.75);transform-origin:left;animation:esvazia var(--s,12s) linear forwards}@keyframes esvazia{to{transform:scaleX(0)}}
+.painel.palco .vemP{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font-size:16px;line-height:1.15;text-align:left}.painel.palco .vemP canvas{flex:none;width:44px!important;height:44px!important;position:static!important;margin:0!important}.painel.palco .mimo{margin:0;text-align:center;line-height:1.15}.painel.palco .corpo>.bt{flex:none}
+.lig .chave{position:relative}.lig .chave::after{content:'';position:absolute;inset:-9px -6px}
+@media(max-height:480px){.qd .nvs{max-width:100%}.qd .nvs i{min-width:0;flex:1 1 0}.qd .lig{gap:4px;font-size:13px;line-height:1.1}.qd .lig .chave{width:44px;height:26px}.qd .lig .chave i{width:20px;height:20px;top:3px;left:3px}.qd .lig .chave.on i{left:21px}.lin.qd .bt{padding-left:8px;padding-right:8px}}
