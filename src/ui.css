@@ -241,9 +241,8 @@ body:has(#conversa) #topo>.nv{visibility:hidden!important}body:has(.recado) #fm,
 body:has(.chamada) .recado{top:calc(146px + env(safe-area-inset-top))!important}@media(max-height:560px) and (min-width:561px){body:has(.chamada) .recado{top:calc(66px + env(safe-area-inset-top))!important}}
 
 /* quem vai junto na viagem */
-.mais9 .lg2{grid-column:span 2}.mais9 .lg2 span{display:flex;align-items:flex-end;gap:2px}.mais9 .lg2 canvas{width:44px}
+
 .vao{display:grid;gap:3px;font-size:15px;min-width:0;flex:1.6}.vao>div{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;padding:2px}.vao button{position:relative;flex:none;background:var(--cr2);padding:4px 5px;height:56px}.vao button.on{background:var(--am);outline:3px solid var(--rx);outline-offset:-3px}.vao canvas{width:66px;height:46px;display:block}.vao i{position:absolute;right:3px;top:1px;color:var(--co);font-size:15px;font-style:normal;line-height:1}
-@media(max-height:560px) and (min-width:561px){.mais9 .lg2{grid-column:auto}.mais9 .lg2 canvas{width:26px}}
 .pfama .chur{position:sticky;bottom:-2px;background:var(--cr);z-index:2}
 @media(max-width:560px){.cresceu b{padding:12px 18px 8px}}
 /* celular pequeno em pé: o preço sobe para o canto e o balão não tapa mais o rosto */
@@ -644,7 +643,6 @@ body:has(#painel.palco) .recado{display:none}
 #lado #b-cel::before{background:var(--co)}#lado #b-dom::before{background:var(--tl)}#b-cel canvas,#b-dom canvas{position:relative;width:44px;height:42px}#b-cel.da canvas,#b-dom.da canvas{animation:mexe 1.3s infinite}
 @media(max-height:560px) and (orientation:landscape){.folha.sur{justify-content:center;padding-top:62px!important}.cel1 .bt{font-size:19px;padding:8px 8px 13px}.cel2 .q .tit{font-size:26px}.cel2 .bt.dar{font-size:23px;padding:10px 8px 16px}.cel2{gap:6px}.serL>div{min-height:40px;padding:4px 10px}}
 .mais9 [data-k=celeiro]{--c:#a8402f}.mais9 [data-k=domingo]{--c:#1f7f83}.mais9 [data-k=garagem]{--c:#3d5a8f}
-@media(max-width:560px){.mais9.cheio{gap:8px}.mais9.cheio button{min-height:92px;padding:7px 4px 8px;font-size:16px;gap:3px}.mais9.cheio span{height:44px}.mais9.cheio span svg{height:38px}.mais9.cheio canvas{width:56px;height:44px}.mais9.cheio .lg2 canvas{width:44px}}
 @media(min-width:561px) and (min-height:561px){.eto.sur{max-width:min(520px,calc(100vw - 130px))}}.eto.sur .tit{white-space:nowrap}
 .his.pres{background:var(--am);margin-top:8px}.his.pres canvas{height:50px}.his.pres small,.recibo .his.pres b{color:var(--rx)}@media(max-height:560px) and (min-width:561px){.recibo.com:has(.pres) .his{grid-row:1/3}.recibo.com .his.pres{grid-row:3/4}}
 
@@ -789,3 +787,9 @@ body,button,input{font-kerning:none}
 @media(min-aspect-ratio:1/1){#inicio .ac{left:max(5vw,env(safe-area-inset-left) + 8px);right:auto;justify-content:flex-start;bottom:calc(var(--lh,1vh)*5.4 + env(safe-area-inset-bottom))}#inicio .chega{align-items:center;bottom:auto;top:50%;translate:0 -50%;width:min(430px,56vw)}}
 @media(max-height:560px) and (min-width:561px){#inicio .vai{font-size:27px;padding:12px 28px 20px;min-width:0!important}#inicio .mais1{width:58px;padding-bottom:7px}#inicio .chega{gap:8px;padding:14px 16px 12px}#inicio .chega h2{font-size:24px}#inicio .cx{padding:7px 16px 5px}#inicio .cx b{font-size:21px}#inicio .chega .bt{font-size:22px;padding:9px 20px 15px}}
 @media(prefers-reduced-motion:reduce){.luz1,#inicio .ac{animation:none}}
+
+/* a venda do dia a dia, no lugar dos avisos */
+.recado.vdj{display:flex;align-items:center;gap:10px;padding:7px 16px 6px 8px;text-align:left;border-radius:16px}.vdj canvas{width:52px;height:56px;flex:none}.vdj span{display:block;min-width:0}.vdj b{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font:700 18px/1.15 Baloo}.vdj u{text-decoration:none;color:var(--tl);white-space:nowrap;font:400 21px/1 Shrikhand;padding-top:3px}.vdj u.ruim{color:var(--co2)}.vdj i{display:inline-flex;gap:2px}.vdj i svg{width:19px;height:19px;animation:none;opacity:1;transform:none}.vdj small{display:block;font:700 15px/1.15 Baloo;margin-top:1px;opacity:.95}
+/* Mais: a faixa larga é o convite que está aberto agora e, com a garagem, o Hoje */
+.mais9 .cv{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:4px 14px;min-height:76px;padding:8px 18px;text-align:left}.mais9 .cv b{font-size:20px}.mais9 .cv small{margin-left:auto;font-size:16px;text-align:right}.mais9 [data-k=ativ]{--c:#a8402f}
+@media(max-height:560px) and (min-width:561px){.painel .mais9{grid-template-columns:repeat(4,minmax(0,1fr));margin:52px 4px 0 0!important}.painel .mais9 button{min-height:104px;font-size:13.6px}body:has(#painel) .recado{top:auto!important;bottom:calc(16px + env(safe-area-inset-bottom));left:calc(24px + env(safe-area-inset-left))!important;max-width:192px!important}.mais9 .cv{grid-column:auto;flex-direction:column;justify-content:center;gap:4px;padding:6px 4px;text-align:center}.mais9 .cv b{font-size:inherit}.mais9 .cv small{margin:0;font-size:14.5px;text-align:center}}

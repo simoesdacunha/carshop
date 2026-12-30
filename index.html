@@ -52,4 +52,4 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f2543f}
 })();
 // um arquivo não chegou: tenta sozinho mais duas vezes; depois avisa e tenta de novo no toque
 function falhou() { var n = 9; try { n = +sessionStorage.falhou || 0; sessionStorage.falhou = n + 1; } catch (e) { /* sem espaço para guardar: avisa logo */ } if (n < 2) return setTimeout(function () { location.reload(); }, 900 + n * 1600); if (document.getElementById('carga')) cena.caiu('A internet falhou'); }
-</script><link rel="stylesheet" href="src/ui.css?v=bc391f76" media="print" onload="this.media='all'" onerror="falhou()"><script type="module" src="src/main.js?v=19d07ccb" onerror="falhou()"></script></body></html>
+</script><link rel="stylesheet" href="src/ui.css?v=f77f67a6" media="print" onload="this.media='all'" onerror="falhou()"><script type="module" src="src/main.js?v=d05940bd" onerror="falhou()"></script></body></html>
